@@ -1,0 +1,50 @@
+# name: 🚀 Deploy Production
+
+# on:
+#   push:
+#     branches:
+#       - main
+
+# jobs:
+#   build-and-deploy:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: 📥 Checkout
+#         uses: actions/checkout@v4
+
+#       - name: 🟢 Setup Node
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: 20
+#           cache: npm
+
+#       - name: 📦 Install
+#         run: npm ci
+
+#       - name: 🏗 Build
+#         run: npm run build
+#         env:
+#           NEXT_PUBLIC_WORDPRESS_API_URL: ${{ secrets.NEXT_PUBLIC_WORDPRESS_API_URL }}
+#           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+
+#       - name: 📤 Upload Build to Server
+#         uses: appleboy/scp-action@v0.1.7
+#         with:
+#           host: ${{ secrets.SSH_HOST }}
+#           username: ${{ secrets.SSH_USER }}
+#           key: ${{ secrets.SSH_PRIVATE_KEY }}
+#           source: ".next,public,package.json,package-lock.json,next.config.ts"
+#           target: "/home/arcep/arcep-frontend"
+
+#       - name: 🔄 Restart App
+#         uses: appleboy/ssh-action@v1.0.3
+#         with:
+#           host: ${{ secrets.SSH_HOST }}
+#           username: ${{ secrets.SSH_USER }}
+#           key: ${{ secrets.SSH_PRIVATE_KEY }}
+#           script: |
+#             cd /home/arcep/arcep-frontend
+#             npm install --omit=dev
+#             pm2 restart arcep-frontend
+#             pm2 save
